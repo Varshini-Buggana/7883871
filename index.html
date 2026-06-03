@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Community Event Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: #dde9f2 url('https://via.placeholder.com/1200x800?text=City+Skyline') no-repeat center/cover;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="help.html" target="_blank">Help</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main -->
+    <main>
+        <section id="home">
+            <div id="welcomeBanner">
+                <h1 id="mainHeader">Welcome to the Local Community Event Portal</h1>
+                <p>We’re glad you’re here, <span class="highlight">neighbor</span>! Enjoy local events, services, and community updates.</p>
+                <p><span style="color: red; font-weight: bold;">Special offer:</span> Register today and get a free event reminder via email.</p>
+            </div>
+        </section>
+
+        <section id="events">
+            <h2 style="color:red;">Upcoming and Past Community Events</h2>
+            <h3>Event Gallery</h3>
+            <p class="highlight">Browse event details, register for sessions, and share feedback.</p>
+
+            <div class="filterControls">
+                <label for="categoryFilter">Filter by category</label>
+                <select id="categoryFilter">
+                    <option value="">All categories</option>
+                    <option value="festival">Festival</option>
+                    <option value="music">Music</option>
+                    <option value="art">Art Market</option>
+                    <option value="volunteer">Volunteer Drive</option>
+                </select>
+                <label for="searchInput">Search events</label>
+                <input type="text" id="searchInput" placeholder="Search events by name" />
+            </div>
+            <div id="eventStatus" class="message" style="display:none;"></div>
+            <div id="eventCards" class="event-list"></div>
+
+            <table>
+                <tr>
+                    <td class="eventCard">
+                        <img src="https://via.placeholder.com/220x140?text=Green+Festival" alt="Community Green Festival" title="Green Festival" class="gallery-image" />
+                        <strong>Green Festival</strong>
+                    </td>
+                    <td class="eventCard">
+                        <img src="https://via.placeholder.com/220x140?text=Music+Night" alt="Community Music Night" title="Music Night" class="gallery-image" />
+                        <strong>Music Night</strong>
+                    </td>
+                    <td class="eventCard">
+                        <img src="https://via.placeholder.com/220x140?text=Art+Market" alt="Local Art Market" title="Art Market" class="gallery-image" />
+                        <strong>Art Market</strong>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="eventCard">
+                        <img src="https://via.placeholder.com/220x140?text=Park+Cleanup" alt="Park Cleanup" title="Park Cleanup" class="gallery-image" />
+                        <strong>Park Cleanup</strong>
+                    </td>
+                    <td class="eventCard">
+                        <img src="https://via.placeholder.com/220x140?text=Wellness+Walk" alt="Community Wellness Walk" title="Wellness Walk" class="gallery-image" />
+                        <strong>Wellness Walk</strong>
+                    </td>
+                    <td class="eventCard">
+                        <img src="https://via.placeholder.com/220x140?text=Volunteer+Drive" alt="Volunteer Drive" title="Volunteer Drive" class="gallery-image" />
+                        <strong>Volunteer Drive</strong>
+                    </td>
+                </tr>
+                <caption>Photo gallery from recent community events. Double-click an image to enlarge it.</caption>
+            </table>
+
+            <fieldset>
+                <legend>Register for an event</legend>
+                <form id="registrationForm">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required autofocus />
+
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" required />
+
+                    <label for="eventDate">Date</label>
+                    <input type="date" id="eventDate" name="eventDate" required />
+
+                    <label for="eventType">Event Type</label>
+                    <select id="eventType" name="eventType" required>
+                        <option value="">Select an event</option>
+                        <option value="e1">Green Festival</option>
+                        <option value="e2">Music Night</option>
+                        <option value="e3">Art Market</option>
+                        <option value="e4">Volunteer Drive</option>
+                    </select>
+
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="123-456-7890" />
+
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Tell us something about your interests"></textarea>
+
+                    <button type="submit" id="registerBtn" class="cta-button">Submit Registration</button>
+                    <button type="button" id="clearPrefsBtn">Clear Preferences</button>
+                    <output id="confirmationOutput" name="confirmation"></output>
+                </form>
+                <p id="feeInfo" class="message" style="display:none;"></p>
+                <p id="feedbackCount" class="message" style="display:none;"></p>
+                <p id="preferenceStatus" class="message" style="display:none;"></p>
+            </fieldset>
+        </section>
+
+        <section id="videoInvite">
+            <h2>Event Promo Video</h2>
+            <video id="promoVideo" width="640" controls>
+                <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+            </video>
+            <p id="videoStatus" class="status"></p>
+        </section>
+
+        <section id="geolocation">
+            <h2>Find Nearby Events</h2>
+            <button type="button" id="findNearbyBtn">Find Nearby Events</button>
+            <div id="geoResult" class="message" style="display:none;"></div>
+        </section>
+
+        <section id="bulletin">
+            <h2>Community Bulletin</h2>
+            <p>The city council is planning neighborhood meetups and volunteer drives over the next month.</p>
+            <p>Check local news, service alerts, and event updates right here to stay connected with nearby activities.</p>
+        </section>
+
+        <section id="contact">
+            <h2>Contact and Support</h2>
+            <p>If you have questions, email the city council or visit the Help page.</p>
+            <p>Use Chrome DevTools to inspect this page and view console logs for script activity.</p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Local City Council. All residents are welcome.</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

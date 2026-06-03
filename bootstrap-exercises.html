@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap 5 Exercises</title>
+    <!-- Use local Bootstrap files from node_modules -->
+    <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <!-- CDN alternative:
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.4/font/bootstrap-icons.css" rel="stylesheet">
+    -->
+    <style>
+        body {
+            padding-top: 4.5rem;
+        }
+        .exercise-header {
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+        }
+        .sticky-footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            z-index: 1020;
+        }
+        .badge-overlay {
+            position: relative;
+        }
+        .badge-overlay .badge {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#">Community Portal</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#grid">Grid</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#forms">Forms</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#cards">Cards</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#components">Components</a></li>
+                </ul>
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Search exercises" aria-label="Search">
+                    <button class="btn btn-outline-light" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section id="setup" class="exercise-header">
+            <div class="row gy-3">
+                <div class="col-lg-8">
+                    <h1 class="display-6">Bootstrap 5 Exercises</h1>
+                    <p class="lead text-muted">This page demonstrates Bootstrap 5 setup, grid, forms, components, utilities, and JavaScript plugins.</p>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Bootstrap Structure</h5>
+                            <p class="card-text small">The downloaded Bootstrap folder contains:<br>
+                                <strong>css/</strong> for styles,<br>
+                                <strong>js/</strong> for scripts and plugins,<br>
+                                <strong>icons/</strong> for Bootstrap Icons.</p>
+                            <p class="card-text small">The JavaScript bundle includes Popper and Bootstrap behavior in one file.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="grid" class="exercise-header">
+            <h2 class="h3">Responsive Grid Layout</h2>
+            <p>Three columns stacking vertically on mobile, two-per-row on tablets, and three-per-row on desktop.</p>
+            <div class="row g-3">
+                <div class="col-12 col-sm-6 col-md-4"><div class="p-3 bg-light border rounded">Column 1</div></div>
+                <div class="col-12 col-sm-6 col-md-4"><div class="p-3 bg-light border rounded">Column 2</div></div>
+                <div class="col-12 col-sm-6 col-md-4"><div class="p-3 bg-light border rounded">Column 3</div></div>
+            </div>
+
+            <h3 class="mt-4">Sidebar Layout</h3>
+            <div class="row g-3">
+                <aside class="col-12 col-md-3 bg-secondary bg-opacity-10 p-3 rounded">Sidebar (col-md-3)</aside>
+                <article class="col-12 col-md-9 bg-light p-3 rounded">Main content area (col-md-9)</article>
+            </div>
+
+            <h3 class="mt-4">Four equal columns</h3>
+            <div class="row g-3">
+                <div class="col-6 col-sm-3"><div class="p-3 bg-white border rounded">A</div></div>
+                <div class="col-6 col-sm-3"><div class="p-3 bg-white border rounded">B</div></div>
+                <div class="col-6 col-sm-3"><div class="p-3 bg-white border rounded">C</div></div>
+                <div class="col-6 col-sm-3"><div class="p-3 bg-white border rounded">D</div></div>
+            </div>
+
+            <div class="row align-items-center justify-content-center text-center mt-4 bg-primary bg-opacity-10 p-3 rounded">
+                <div class="col-12 col-md-4"><div class="p-3 border rounded">Centered item 1</div></div>
+                <div class="col-12 col-md-4"><div class="p-3 border rounded">Centered item 2</div></div>
+            </div>
+
+            <div class="row g-3 mt-4">
+                <div class="col-12 col-md-6 order-md-2"><div class="p-3 bg-light border rounded">Order MD 2</div></div>
+                <div class="col-12 col-md-6 order-md-1"><div class="p-3 bg-light border rounded">Order MD 1</div></div>
+            </div>
+        </section>
+
+        <section id="flex" class="exercise-header">
+            <h2 class="h3">Responsive Flexbox Utilities</h2>
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 p-3 bg-light border rounded">
+                <div>Flex item 1</div>
+                <div>Flex item 2</div>
+                <div>Flex item 3</div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <p class="mb-0">A card layout using justify-content-between and align-items-center.</p>
+                    <button class="btn btn-primary">Action</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="typography" class="exercise-header">
+            <h2 class="h3">Typography Utilities</h2>
+            <p class="display-5">Display 5 Heading</p>
+            <p class="lead">This is a lead paragraph that uses Bootstrap typography for emphasis.</p>
+            <p class="text-muted">This text is muted.</p>
+            <p class="fw-bold">This text is bold.</p>
+            <p class="text-uppercase">Text uppercase example</p>
+            <p class="text-lowercase">Text lowercase example</p>
+            <p class="text-capitalize">Text capitalize example</p>
+        </section>
+
+        <section id="forms" class="exercise-header">
+            <h2 class="h3">Forms</h2>
+            <div class="row g-4">
+                <div class="col-12 col-lg-6">
+                    <form>
+                        <div class="mb-3">
+                            <label for="nameInput" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="nameInput" placeholder="Enter name">
+                        </div>
+                        <div class="mb-3">
+                            <label for="emailInput" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="emailInput" placeholder="name@example.com">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Interests</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="events" id="checkEvents">
+                                <label class="form-check-label" for="checkEvents">Events</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="volunteer" id="checkVolunteer">
+                                <label class="form-check-label" for="checkVolunteer">Volunteer</label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="urlInput" class="form-label">Website</label>
+                            <div class="input-group">
+                                <span class="input-group-text">https://</span>
+                                <input type="text" class="form-control" id="urlInput" placeholder="example.com">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-success">Submit</button>
+                    </form>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="form-floating mb-3">
+                        <input type="email" class="form-control" id="floatingEmail" placeholder="name@example.com">
+                        <label for="floatingEmail">Email address</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input type="password" class="form-control" id="floatingPassword" placeholder="Password">
+                        <label for="floatingPassword">Password</label>
+                    </div>
+                    <button class="btn btn-primary w-100">Login</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="buttons" class="exercise-header">
+            <h2 class="h3">Buttons</h2>
+            <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-primary">Primary</button>
+                <button class="btn btn-secondary">Secondary</button>
+                <button class="btn btn-success">Success</button>
+                <button class="btn btn-danger">Danger</button>
+                <button class="btn btn-warning">Warning</button>
+                <button class="btn btn-info">Info</button>
+                <button class="btn btn-light">Light</button>
+                <button class="btn btn-dark">Dark</button>
+                <button class="btn btn-outline-primary">Outline Primary</button>
+            </div>
+            <div class="btn-group mt-3" role="group" aria-label="Button group example">
+                <button type="button" class="btn btn-outline-secondary">Left</button>
+                <button type="button" class="btn btn-outline-secondary">Middle</button>
+                <button type="button" class="btn btn-outline-secondary">Right</button>
+            </div>
+            <div class="btn-group mt-3" role="group" aria-label="Toggle button group">
+                <input type="checkbox" class="btn-check" id="btncheck1" autocomplete="off">
+                <label class="btn btn-outline-primary" for="btncheck1">Toggle 1</label>
+                <input type="checkbox" class="btn-check" id="btncheck2" autocomplete="off">
+                <label class="btn btn-outline-primary" for="btncheck2">Toggle 2</label>
+            </div>
+        </section>
+
+        <section id="navigation" class="exercise-header">
+            <h2 class="h3">Navbars and Navigation</h2>
+            <nav class="nav nav-pills flex-column flex-md-row gap-2 mb-3">
+                <a class="nav-link active" href="#">Home</a>
+                <a class="nav-link" href="#">Events</a>
+                <a class="nav-link" href="#">Contact</a>
+            </nav>
+            <ul class="nav nav-tabs">
+                <li class="nav-item"><a class="nav-link active" href="#">Tab 1</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Tab 2</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Tab 3</a></li>
+            </ul>
+        </section>
+
+        <section id="cards" class="exercise-header">
+            <h2 class="h3">Cards and Media Objects</h2>
+            <div class="row g-3">
+                <div class="col-12 col-md-6">
+                    <div class="card shadow-sm">
+                        <img src="https://via.placeholder.com/640x320?text=Profile+Card" class="card-img-top rounded-top" alt="Profile">
+                        <div class="card-body">
+                            <h5 class="card-title">Profile Card</h5>
+                            <p class="card-text">This card uses card-body, card-title, and an image on top.</p>
+                            <a href="#" class="btn btn-primary">View Profile</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="d-flex align-items-start bg-white border rounded p-3 shadow-sm">
+                        <img src="https://via.placeholder.com/80" class="me-3 rounded" alt="Avatar">
+                        <div>
+                            <h5>Media-style layout</h5>
+                            <p class="mb-0">This is a Bootstrap 5 media object-style card using flex utilities.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="spacing" class="exercise-header">
+            <h2 class="h3">Spacing Utilities</h2>
+            <div class="p-4 mb-3 bg-warning bg-opacity-10 border rounded">Applied p-4 and mb-3.</div>
+            <div class="p-2 bg-light border rounded">Applied p-2.</div>
+        </section>
+
+        <section id="colors" class="exercise-header">
+            <h2 class="h3">Colors and Backgrounds</h2>
+            <div class="p-3 mb-3 bg-primary text-white rounded">bg-primary with white text</div>
+            <div class="p-3 mb-3 bg-gradient bg-dark text-white rounded">bg-gradient with bg-dark</div>
+        </section>
+
+        <section id="display" class="exercise-header">
+            <h2 class="h3">Display and Visibility</h2>
+            <div class="d-none d-md-block p-3 bg-info text-white rounded mb-2">Visible on md and up</div>
+            <div class="d-lg-flex p-3 bg-secondary text-white rounded">d-lg-flex on large screens</div>
+            <div class="row mt-3">
+                <div class="col-12 col-md-4 d-none d-md-block bg-light border rounded p-3">Sidebar visible on md+</div>
+                <div class="col-12 col-md-8 bg-white border rounded p-3">Main content area</div>
+            </div>
+        </section>
+
+        <section id="borders" class="exercise-header">
+            <h2 class="h3">Borders, Shadows, and Rounded Corners</h2>
+            <div class="d-flex flex-wrap gap-3">
+                <img src="https://via.placeholder.com/100" class="border border-primary border-3 rounded-circle" alt="Rounded">
+                <div class="card shadow rounded-pill p-3">
+                    <p class="mb-0">Card with shadow-lg and rounded-pill.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="positioning" class="exercise-header">
+            <h2 class="h3">Positioning Utilities</h2>
+            <div class="position-relative overflow-hidden border rounded p-3 mb-3" style="min-height: 160px;">
+                <img src="https://via.placeholder.com/280x160" class="img-fluid rounded" alt="Overlay">
+                <span class="badge bg-danger position-absolute top-0 end-0 m-3">New</span>
+            </div>
+            <p class="small text-muted">Fixed footer example is visible at the bottom of the page.</p>
+        </section>
+
+        <section id="icons" class="exercise-header">
+            <h2 class="h3">Icons with Bootstrap Icons</h2>
+            <div class="d-flex gap-3 flex-wrap">
+                <button class="btn btn-outline-dark"><i class="bi bi-facebook"></i></button>
+                <button class="btn btn-outline-dark"><i class="bi bi-twitter"></i></button>
+                <button class="btn btn-outline-dark"><i class="bi bi-instagram"></i></button>
+                <button class="btn btn-outline-primary"><i class="bi bi-check-circle"></i></button>
+            </div>
+        </section>
+
+        <section id="plugins" class="exercise-header mb-5">
+            <h2 class="h3">Bootstrap 5 JavaScript Plugins</h2>
+            <div class="mb-3">
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">Open Modal</button>
+            </div>
+            <div class="accordion" id="exerciseAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            Collapsible item 1
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#exerciseAccordion">
+                        <div class="accordion-body">
+                            This accordion uses Bootstrap JavaScript behavior from bootstrap.bundle.min.js.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            Collapsible item 2
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#exerciseAccordion">
+                        <div class="accordion-body">
+                            Use collapse classes to hide or expand content sections.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="sticky-footer bg-dark text-white py-2 text-center">
+        <div class="container">Fixed footer using position-fixed bottom-0. Use Bootstrap 5 utilities for layout and spacing.</div>
+    </footer>
+
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Bootstrap Modal</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    This modal demonstrates Bootstrap 5 JavaScript plugins with the bundled script.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Save changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
